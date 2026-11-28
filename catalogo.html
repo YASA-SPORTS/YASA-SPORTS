@@ -33,6 +33,9 @@
     </div>
 </aside>
 
+<a class="desktop-whatsapp-fixed" href="https://wa.me/573238382435/?text=Hola%20YASA%20Sports%2C%20quiero%20cotizar%20un%20uniforme." target="_blank" rel="noopener noreferrer" aria-label="Cotizar por WhatsApp" title="Cotizar por WhatsApp">
+   COTIZAR
+</a>
 <div class="site-content">
 <div class="page-tools">
     <div class="local-clock" aria-live="polite">
@@ -46,11 +49,17 @@
 
     <section class="card catalog-card">
         <h1>NUESTRO CATÁLOGO</h1>
-        <p>Desliza cada hilera hacia los lados para ver los diseños. Selecciona uno para abrirlo en grande.</p>
+        <p>Elige una categoría y desplázate hacia abajo para explorar sus diseños. Selecciona uno para abrirlo en grande.</p>
 
-        <section class="catalog-item" aria-labelledby="catalogo-hombre">
+        <div class="catalog-tabs" role="tablist" aria-label="Categorías del catálogo">
+            <button class="catalog-tab active" id="catalog-tab-masculino" type="button" role="tab" aria-selected="true" aria-controls="catalogo-panel-masculino" tabindex="0">Masculino</button>
+            <button class="catalog-tab" id="catalog-tab-dama" type="button" role="tab" aria-selected="false" aria-controls="catalogo-panel-dama" tabindex="-1">Dama</button>
+            <button class="catalog-tab" id="catalog-tab-infantil" type="button" role="tab" aria-selected="false" aria-controls="catalogo-panel-infantil" tabindex="-1">Infantil</button>
+        </div>
+
+        <section class="catalog-item catalog-panel" id="catalogo-panel-masculino" role="tabpanel" aria-labelledby="catalog-tab-masculino" tabindex="0">
             <h2 id="catalogo-hombre">DISEÑOS MASCULINO</h2>
-            <div class="catalog-track" aria-label="Diseños para hombre" tabindex="0">
+            <div class="catalog-track" aria-label="Diseños para hombre">
                 <article class="design-card">
                     <h3>DISEÑO 001</h3>
                     <a class="design-preview" href="catalogo/hombre-001.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagen del diseño 001 para hombre">
@@ -96,9 +105,9 @@
             </div>
         </section>
 
-        <section class="catalog-item" aria-labelledby="catalogo-dama">
+        <section class="catalog-item catalog-panel" id="catalogo-panel-dama" role="tabpanel" aria-labelledby="catalog-tab-dama" tabindex="0" hidden>
             <h2 id="catalogo-dama">DISEÑOS DAMA</h2>
-            <div class="catalog-track" aria-label="Diseños para dama" tabindex="0">
+            <div class="catalog-track" aria-label="Diseños para dama">
                 <article class="design-card">
                     <h3>DISEÑO 001</h3>
                     <a class="design-preview" href="catalogo/dama-001.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagen del diseño 001 para dama">
@@ -120,9 +129,9 @@
             </div>
         </section>
 
-        <section class="catalog-item" aria-labelledby="catalogo-nino">
+        <section class="catalog-item catalog-panel" id="catalogo-panel-infantil" role="tabpanel" aria-labelledby="catalog-tab-infantil" tabindex="0" hidden>
             <h2 id="catalogo-nino">DISEÑOS INFANTIL</h2>
-            <div class="catalog-track" aria-label="Diseños para niño" tabindex="0">
+            <div class="catalog-track" aria-label="Diseños para niño">
                 <article class="design-card">
                     <h3>DISEÑO 001</h3>
                     <a class="design-preview" href="catalogo/nino-001.png" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagen del diseño 001 para niño">
@@ -173,6 +182,43 @@ function actualizarHoraLocal() {
 
 actualizarHoraLocal();
 setInterval(actualizarHoraLocal, 1000);
+
+const catalogTabList = document.querySelector(".catalog-tabs");
+if (catalogTabList) {
+    const catalogTabs = Array.from(catalogTabList.querySelectorAll('[role="tab"]'));
+
+    function activateCatalogTab(tab, moveFocus) {
+        catalogTabs.forEach(function (item) {
+            const isActive = item === tab;
+            item.classList.toggle("active", isActive);
+            item.setAttribute("aria-selected", String(isActive));
+            item.tabIndex = isActive ? 0 : -1;
+            document.getElementById(item.getAttribute("aria-controls")).hidden = !isActive;
+        });
+
+        if (moveFocus) tab.focus();
+    }
+
+    catalogTabList.addEventListener("click", function (event) {
+        const tab = event.target.closest('[role="tab"]');
+        if (tab && catalogTabs.includes(tab)) activateCatalogTab(tab, false);
+    });
+
+    catalogTabList.addEventListener("keydown", function (event) {
+        const currentIndex = catalogTabs.indexOf(document.activeElement);
+        if (currentIndex === -1) return;
+
+        let nextIndex = currentIndex;
+        if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % catalogTabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + catalogTabs.length) % catalogTabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = catalogTabs.length - 1;
+        else return;
+
+        event.preventDefault();
+        activateCatalogTab(catalogTabs[nextIndex], true);
+    });
+}
 </script>
  </div>
 </body>

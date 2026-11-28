@@ -32,6 +32,9 @@
     </div>
 </aside>
 
+<a class="desktop-whatsapp-fixed" href="https://wa.me/573238382435/?text=Hola%20YASA%20Sports%2C%20quiero%20cotizar%20un%20uniforme." target="_blank" rel="noopener noreferrer" aria-label="Cotizar por WhatsApp" title="Cotizar por WhatsApp">
+    COTIZAR
+</a>
 <div class="site-content">
 <div class="page-tools">
     <div class="local-clock" aria-live="polite">
@@ -53,11 +56,7 @@
             </p>
             <p class="location-note">📍 Estamos ubicados en Cll 14 # 2c 73 este, Florencia, Caquetá, Colombia.</p>
             <div class="home-hero-actions">
-                <a class="btn-yellow" href="https://wa.me/573238382435/?text=Hola%20YASA%20Sports%2C%20quiero%20cotizar%20un%20uniforme%20personalizado" target="_blank" rel="noopener noreferrer">
-                    SOLICITAR COTIZACIÓN
-                </a>
                 <a class="btn-ghost" href="catalogo.html">VER CATÁLOGO</a>
-                <a class="btn-ghost" href="cotizacion.html">CALCULAR COTIZACIÓN</a>
             </div>
         </div>
         <div class="home-hero-badge" aria-label="YASA SPORTS">
@@ -129,7 +128,6 @@
                 <span class="home-eyebrow">COMPARA ANTES DE ELEGIR</span>
                 <h2 id="comparador-titulo">¿Qué línea necesita tu equipo?</h2>
             </div>
-            <a href="cotizacion.html" class="text-link">Cotizar ahora →</a>
         </div>
 
         <div class="home-comparator-options" role="tablist" aria-label="Comparar líneas de uniformes">
@@ -258,6 +256,9 @@ const comparador = {
     }
 };
 
+const comparatorResult = document.getElementById("comparator-result");
+let comparatorAnimation;
+
 document.querySelectorAll(".comparator-option").forEach(function (option) {
     option.addEventListener("click", function () {
         document.querySelectorAll(".comparator-option").forEach(function (item) {
@@ -278,6 +279,22 @@ document.querySelectorAll(".comparator-option").forEach(function (option) {
         const link = document.getElementById("comparator-link");
         link.href = data.link;
         link.textContent = data.label;
+
+        if (
+            comparatorResult &&
+            typeof comparatorResult.animate === "function" &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+            if (comparatorAnimation) comparatorAnimation.cancel();
+            comparatorAnimation = comparatorResult.animate([
+                { opacity: .18, transform: "translateY(22px) scale(.88)", filter: "blur(2px)" },
+                { opacity: .82, transform: "translateY(2px) scale(.97)", filter: "blur(0)" },
+                { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0)" }
+            ], {
+                duration: 950,
+                easing: "cubic-bezier(.2,.7,.2,1)"
+            });
+        }
     });
 });
 
