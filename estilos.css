@@ -628,13 +628,11 @@ img,video{display:block;max-width:100%}
     font:inherit;
     font-weight:900;
     cursor:pointer;
-    transition:transform .2s ease,background .2s ease,border-color .2s ease;
 }
 
 .catalog-tab:hover,
 .catalog-tab:focus-visible{
     border-color:var(--negro);
-    transform:translateY(-2px);
 }
 
 .catalog-tab:focus-visible{
@@ -819,10 +817,6 @@ img,video{display:block;max-width:100%}
     .proof-image{
         grid-template-columns:1fr;
         gap:14px;
-    }
-
-    .design-card{
-        flex-basis:min(76vw,260px);
     }
 
     /* Sigue siendo pequeño; NO ocupa todo el ancho */
@@ -1214,6 +1208,15 @@ img,video{display:block;max-width:100%}
 .desktop-whatsapp-fixed:focus-visible{
     outline:3px solid var(--amarillo);
     outline-offset:3px;
+}
+
+.catalog-page .desktop-whatsapp-fixed{
+    animation:none;
+    transition:none;
+}
+
+.catalog-page .desktop-whatsapp-fixed:hover{
+    transform:none;
 }
 
 @keyframes whatsapp-pulse{

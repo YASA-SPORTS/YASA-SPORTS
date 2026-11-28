@@ -166,10 +166,15 @@
             { value: "doubleFace", label: "Uniforme Doble-faz" },
             { value: "neon", label: "Uniforme con estilo Neón" },
             { value: "sublimation", label: "Información sobre sublimación" },
-            { value: "catalog", label: "Consulta general del catálogo" },
-            { value: "catalogMale", label: "Diseños Masculino" },
-            { value: "catalogDama", label: "Diseños Dama" },
-            { value: "catalogInfantil", label: "Diseños Infantil" },
+            {
+                label: "Catálogo — selecciona una categoría",
+                options: [
+                    { value: "catalog", label: "Consulta general" },
+                    { value: "catalogMale", label: "1. Masculino" },
+                    { value: "catalogDama", label: "2. Dama" },
+                    { value: "catalogInfantil", label: "3. Infantil" }
+                ]
+            },
             { value: "quality", label: "Calidad y pruebas" },
             { value: "order", label: "Estado de un pedido" }
         ];
@@ -204,11 +209,25 @@
         const sendLink = dialog.querySelector("#whatsapp-message-send");
         const rememberChoice = dialog.querySelector("#whatsapp-remember-choice");
 
-        options.forEach(function (option) {
+        function appendOption(parent, option) {
             const element = document.createElement("option");
             element.value = option.value;
             element.textContent = option.label;
-            choiceSelect.appendChild(element);
+            parent.appendChild(element);
+        }
+
+        options.forEach(function (option) {
+            if (option.options) {
+                const group = document.createElement("optgroup");
+                group.label = option.label;
+                option.options.forEach(function (groupOption) {
+                    appendOption(group, groupOption);
+                });
+                choiceSelect.appendChild(group);
+                return;
+            }
+
+            appendOption(choiceSelect, option);
         });
 
         function selectedChoice() {
@@ -329,8 +348,8 @@
         }
 
         const revealElements = document.querySelectorAll(
-            "main.page > section, .home-stats > *, .home-services-grid > *, " +
-            ".home-process-grid > *, .home-comparator-options > *, .catalog-track > *, .gallery-grid > *"
+            "main.page > section:not(.catalog-card), .home-stats > *, .home-services-grid > *, " +
+            ".home-process-grid > *, .home-comparator-options > *, .gallery-grid > *"
         );
 
         if (!revealElements.length) return;
