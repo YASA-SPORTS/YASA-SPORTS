@@ -419,33 +419,5 @@
         }
 
         initializeWhatsAppContact();
-
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-            return;
-        }
-
-        const revealElements = document.querySelectorAll(
-            "main.page > section:not(.catalog-card), .home-stats > *, .home-services-grid > *, " +
-            ".home-process-grid > *, .home-comparator-options > *, .gallery-grid > *"
-        );
-
-        if (!revealElements.length) return;
-
-        root.classList.add("has-scroll-reveal");
-
-        const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                entry.target.classList.toggle("is-visible", entry.isIntersecting);
-            });
-        }, {
-            threshold: 0.16,
-            rootMargin: "0px 0px -6% 0px"
-        });
-
-        revealElements.forEach(function (element, index) {
-            element.classList.add("scroll-reveal");
-            element.style.setProperty("--reveal-delay", Math.min(index * 70, 350) + "ms");
-            observer.observe(element);
-        });
     });
 })();
