@@ -13,8 +13,8 @@
     }
 
     function initializeWhatsAppContact() {
-        const stickyButton = document.querySelector(".desktop-whatsapp-fixed");
-        if (!stickyButton) return;
+        const contactTriggers = document.querySelectorAll(".desktop-whatsapp-fixed, .sidebar-nav-quote");
+        if (!contactTriggers.length) return;
 
         const confirmationKey = "yasa-whatsapp-confirmed-v2";
         const calculatorLink = document.getElementById("quote-whatsapp");
@@ -30,7 +30,9 @@
             catalogDama: "Hola YASA Sports, quisiera consultar los diseños del catálogo Dama.",
             catalogInfantil: "Hola YASA Sports, quisiera consultar los diseños del catálogo Infantil.",
             quality: "Hola YASA Sports, quisiera conocer más sobre la calidad y las pruebas de sus uniformes.",
-            order: "Hola YASA Sports, quisiera consultar el estado de mi pedido."
+            order: "Hola YASA Sports, quisiera consultar el estado de mi pedido.",
+            news: "Hola YASA Sports, quisiera conocer las novedades y nuevos diseños disponibles.",
+            process: "Hola YASA Sports, quisiera conocer los pasos y tiempos para producir un pedido de uniformes."
         };
 
         function readMessage(link) {
@@ -141,7 +143,7 @@
             }
 
             if (section.matches(".home-process")) {
-                return "Hola YASA Sports, quisiera conocer los pasos y tiempos para producir un pedido de uniformes.";
+                return presets.process;
             }
 
             if (section.matches(".home-social")) return presets.quality;
@@ -158,25 +160,42 @@
         }
 
         const options = [
-            { value: "context", label: "Mensaje sugerido para esta página o sección" },
-            { value: "calculator", label: "Cotización de la calculadora" },
-            { value: "general", label: "Cotización general" },
-            { value: "basics", label: "Uniforme Básicos" },
-            { value: "pro", label: "Uniforme Pro" },
-            { value: "doubleFace", label: "Uniforme Doble-faz" },
-            { value: "neon", label: "Uniforme con estilo Neón" },
-            { value: "sublimation", label: "Información sobre sublimación" },
+            { value: "context", label: "Sugerencia para esta sección" },
             {
-                label: "Catálogo — selecciona una categoría",
+                label: "Cotización",
                 options: [
-                    { value: "catalog", label: "Consulta general" },
-                    { value: "catalogMale", label: "1. Masculino" },
-                    { value: "catalogDama", label: "2. Dama" },
-                    { value: "catalogInfantil", label: "3. Infantil" }
+                    { value: "calculator", label: "Calculadora — valores y anticipo" },
+                    { value: "general", label: "Cotización general — precios y opciones" }
                 ]
             },
-            { value: "quality", label: "Calidad y pruebas" },
-            { value: "order", label: "Estado de un pedido" }
+            {
+                label: "Uniformes",
+                options: [
+                    { value: "basics", label: "Básicos — cómodo y funcional" },
+                    { value: "pro", label: "Pro — acabado premium" },
+                    { value: "doubleFace", label: "Doble-faz — dos estilos en una prenda" },
+                    { value: "neon", label: "Neón — impresión en tonos disponibles" }
+                ]
+            },
+            {
+                label: "Catálogo",
+                options: [
+                    { value: "catalog", label: "Todos los diseños disponibles" },
+                    { value: "catalogMale", label: "Masculino — diseños y modelos" },
+                    { value: "catalogDama", label: "Dama — diseños para dama" },
+                    { value: "catalogInfantil", label: "Infantil — diseños para niños" }
+                ]
+            },
+            {
+                label: "Información y pedidos",
+                options: [
+                    { value: "sublimation", label: "Sublimación — impresión personalizada" },
+                    { value: "quality", label: "Calidad — materiales y acabados" },
+                    { value: "news", label: "Novedades — nuevos diseños" },
+                    { value: "process", label: "Proceso — aprobación, producción y entrega" },
+                    { value: "order", label: "Pedido — consultar estado" }
+                ]
+            }
         ];
 
         const dialog = document.createElement("dialog");
@@ -190,8 +209,13 @@
                 '<p>Revisa la sugerencia para esta página o elige otro motivo.</p>' +
                 '<label class="whatsapp-dialog-label" for="whatsapp-message-preview">Mensaje sugerido</label>' +
                 '<textarea class="whatsapp-message-preview" id="whatsapp-message-preview" rows="5" readonly aria-live="polite"></textarea>' +
-                '<label class="whatsapp-dialog-label" for="whatsapp-message-choice">Si prefieres otro mensaje, selecciona una opción</label>' +
-                '<select class="whatsapp-message-choice" id="whatsapp-message-choice"></select>' +
+                '<span class="whatsapp-dialog-label">Si prefieres otro mensaje, elige una sección</span>' +
+                '<div class="whatsapp-message-picker">' +
+                    '<button class="whatsapp-message-picker-toggle" id="whatsapp-message-picker-toggle" type="button" aria-expanded="false" aria-controls="whatsapp-message-picker-menu">' +
+                        '<span id="whatsapp-message-picker-label">Sugerencia para esta sección</span>' +
+                    '</button>' +
+                    '<div class="whatsapp-message-picker-menu" id="whatsapp-message-picker-menu" hidden></div>' +
+                '</div>' +
                 '<label class="whatsapp-dialog-remember">' +
                     '<input id="whatsapp-remember-choice" type="checkbox">' +
                     '<span>No volver a preguntar; usar la sugerencia de cada página en adelante.</span>' +
@@ -205,37 +229,86 @@
         document.body.appendChild(dialog);
 
         const preview = dialog.querySelector("#whatsapp-message-preview");
-        const choiceSelect = dialog.querySelector("#whatsapp-message-choice");
+        const choicePicker = dialog.querySelector(".whatsapp-message-picker");
+        const choiceToggle = dialog.querySelector("#whatsapp-message-picker-toggle");
+        const choiceLabel = dialog.querySelector("#whatsapp-message-picker-label");
+        const choiceMenu = dialog.querySelector("#whatsapp-message-picker-menu");
         const sendLink = dialog.querySelector("#whatsapp-message-send");
         const rememberChoice = dialog.querySelector("#whatsapp-remember-choice");
+        let selectedValue = "context";
 
-        function appendOption(parent, option) {
-            const element = document.createElement("option");
-            element.value = option.value;
-            element.textContent = option.label;
-            parent.appendChild(element);
+        function createMessageOption(option) {
+            const button = document.createElement("button");
+            button.className = "whatsapp-message-picker-option";
+            button.type = "button";
+            button.dataset.messageValue = option.value;
+            button.textContent = option.label;
+            return button;
         }
 
         options.forEach(function (option) {
             if (option.options) {
-                const group = document.createElement("optgroup");
-                group.label = option.label;
+                const group = document.createElement("details");
+                group.className = "whatsapp-message-picker-group";
+                const summary = document.createElement("summary");
+                summary.textContent = option.label;
+                const groupOptions = document.createElement("div");
+                groupOptions.className = "whatsapp-message-picker-options";
                 option.options.forEach(function (groupOption) {
-                    appendOption(group, groupOption);
+                    groupOptions.appendChild(createMessageOption(groupOption));
                 });
-                choiceSelect.appendChild(group);
-                return;
+                group.appendChild(summary);
+                group.appendChild(groupOptions);
+                choiceMenu.appendChild(group);
+            } else {
+                choiceMenu.appendChild(createMessageOption(option));
             }
-
-            appendOption(choiceSelect, option);
         });
 
+        function closeMessagePicker() {
+            choiceMenu.hidden = true;
+            choiceToggle.setAttribute("aria-expanded", "false");
+            choiceMenu.querySelectorAll("details").forEach(function (group) {
+                group.open = false;
+            });
+        }
+
+        function selectMessageOption(option) {
+            selectedValue = option.dataset.messageValue;
+            choiceLabel.textContent = option.textContent.trim();
+            closeMessagePicker();
+            updateMessagePreview();
+            choiceToggle.focus();
+        }
+
+        choiceToggle.addEventListener("click", function () {
+            const isOpen = choiceToggle.getAttribute("aria-expanded") === "true";
+            choiceToggle.setAttribute("aria-expanded", String(!isOpen));
+            choiceMenu.hidden = isOpen;
+        });
+
+        choiceMenu.addEventListener("click", function (event) {
+            const option = event.target.closest("[data-message-value]");
+            if (option) selectMessageOption(option);
+        });
+
+        function handlePickerEscape(event) {
+            if (event.key !== "Escape" || choiceMenu.hidden) return;
+            event.preventDefault();
+            event.stopPropagation();
+            closeMessagePicker();
+            choiceToggle.focus();
+        }
+
+        choiceToggle.addEventListener("keydown", handlePickerEscape);
+        choiceMenu.addEventListener("keydown", handlePickerEscape);
+
         function selectedChoice() {
-            if (choiceSelect.value === "context") {
+            if (selectedValue === "context") {
                 return { action: "whatsapp", message: suggestedMessage() };
             }
 
-            if (choiceSelect.value === "calculator") {
+            if (selectedValue === "calculator") {
                 const calculatorMessage = readMessage(calculatorLink);
                 if (calculatorMessage) return { action: "whatsapp", message: calculatorMessage };
                 return {
@@ -244,7 +317,7 @@
                 };
             }
 
-            return { action: "whatsapp", message: presets[choiceSelect.value] };
+            return { action: "whatsapp", message: presets[selectedValue] };
         }
 
         function updateMessagePreview() {
@@ -265,7 +338,6 @@
             sendLink.textContent = "SÍ, ABRIR WHATSAPP";
         }
 
-        choiceSelect.addEventListener("change", updateMessagePreview);
         updateMessagePreview();
 
         function confirmationWasSaved() {
@@ -296,21 +368,26 @@
         });
         dialog.addEventListener("click", function (event) {
             if (event.target === dialog) dialog.close();
+            else if (!choicePicker.contains(event.target)) closeMessagePicker();
         });
 
-        stickyButton.addEventListener("click", function (event) {
-            if (confirmationWasSaved()) {
-                stickyButton.href = "https://wa.me/573238382435/?text=" + encodeURIComponent(suggestedMessage());
-                return;
-            }
+        contactTriggers.forEach(function (contactTrigger) {
+            contactTrigger.addEventListener("click", function (event) {
+                if (confirmationWasSaved()) {
+                    contactTrigger.href = "https://wa.me/573238382435/?text=" + encodeURIComponent(suggestedMessage());
+                    return;
+                }
 
-            event.preventDefault();
-            choiceSelect.value = "context";
-            rememberChoice.checked = false;
-            updateMessagePreview();
-            if (typeof dialog.showModal === "function") {
-                dialog.showModal();
-            }
+                event.preventDefault();
+                selectedValue = "context";
+                choiceLabel.textContent = "Sugerencia para esta sección";
+                closeMessagePicker();
+                rememberChoice.checked = false;
+                updateMessagePreview();
+                if (typeof dialog.showModal === "function") {
+                    dialog.showModal();
+                }
+            });
         });
     }
 

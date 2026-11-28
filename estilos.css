@@ -1134,6 +1134,10 @@ img,video{display:block;max-width:100%}
     outline-offset:2px;
 }
 
+.sidebar-nav-quote{
+    display:none!important;
+}
+
 .sidebar-social{
     width:100%;
     display:grid;
@@ -1232,13 +1236,7 @@ img,video{display:block;max-width:100%}
 
 @media (max-width:700px){
     .desktop-whatsapp-fixed{
-        right:12px;
-        bottom:calc(174px + env(safe-area-inset-bottom) + 10px);
-        left:auto;
-        width:max-content;
-        min-width:120px;
-        min-height:46px;
-        padding:12px 16px;
+        display:none;
     }
 
     .sidebar{
@@ -1286,6 +1284,19 @@ img,video{display:block;max-width:100%}
 
     .sidebar-nav a.active{
         box-shadow:0 4px 10px rgba(255,222,0,.18);
+    }
+
+    .sidebar-nav .sidebar-nav-quote{
+        display:flex!important;
+        border-color:#111;
+        background:var(--amarillo);
+        color:#111;
+        font-weight:900;
+    }
+
+    .sidebar-nav .sidebar-nav-quote:hover,
+    .sidebar-nav .sidebar-nav-quote:focus-visible{
+        background:#f2d200;
     }
 
     .site-content{
@@ -2678,6 +2689,19 @@ img,video{display:block;max-width:100%}
     display:none;
 }
 
+@media (min-width:701px) and (min-height:820px){
+    .site-content.product-page .page{
+        display:flex;
+        flex-direction:column;
+        min-height:calc(100vh - 62px);
+    }
+
+    .site-content.product-page .page > .product-layout:only-child{
+        margin-top:auto;
+        margin-bottom:auto;
+    }
+}
+
 html.has-scroll-reveal .scroll-reveal{
     opacity:.18;
     transform:translate3d(0,24px,0) scale(.86);
@@ -2763,8 +2787,7 @@ body .sidebar-whatsapp{
     font-weight:800;
 }
 
-.whatsapp-message-preview,
-.whatsapp-message-choice{
+.whatsapp-message-preview{
     width:100%;
     border:1px solid var(--borde);
     border-radius:12px;
@@ -2780,13 +2803,121 @@ body .sidebar-whatsapp{
     resize:vertical;
 }
 
-.whatsapp-message-choice{
+.whatsapp-message-picker{
+    min-width:0;
+}
+
+.whatsapp-message-picker-toggle{
+    display:flex;
+    width:100%;
     min-height:48px;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
     padding:10px 12px;
+    border:1px solid var(--borde);
+    border-radius:12px;
+    background:var(--fondo);
+    color:var(--texto);
+    font:inherit;
+    text-align:left;
+    cursor:pointer;
+}
+
+.whatsapp-message-picker-toggle span{
+    overflow-wrap:anywhere;
+}
+
+.whatsapp-message-picker-toggle::after{
+    flex:0 0 auto;
+    content:"⌄";
+    color:var(--suave);
+    font-size:1.2rem;
+    line-height:1;
+}
+
+.whatsapp-message-picker-toggle[aria-expanded="true"]::after{
+    content:"⌃";
+}
+
+.whatsapp-message-picker-menu{
+    display:grid;
+    max-height:min(38vh,320px);
+    gap:7px;
+    overflow-y:auto;
+    margin-top:7px;
+    padding:8px;
+    border:1px solid var(--borde);
+    border-radius:12px;
+    background:var(--blanco);
+    box-shadow:0 12px 28px rgba(0,0,0,.14);
+}
+
+.whatsapp-message-picker-menu[hidden]{
+    display:none;
+}
+
+.whatsapp-message-picker-group{
+    overflow:hidden;
+    border:1px solid var(--borde);
+    border-radius:9px;
+    background:var(--blanco);
+}
+
+.whatsapp-message-picker-group summary{
+    padding:10px 12px;
+    background:var(--fondo);
+    color:var(--negro);
+    font-weight:800;
+    cursor:pointer;
+    list-style:none;
+}
+
+.whatsapp-message-picker-group summary::-webkit-details-marker{
+    display:none;
+}
+
+.whatsapp-message-picker-group summary::after{
+    float:right;
+    content:"+";
+    color:var(--suave);
+}
+
+.whatsapp-message-picker-group[open] summary::after{
+    content:"−";
+}
+
+.whatsapp-message-picker-options{
+    display:grid;
+    gap:4px;
+    padding:7px;
+}
+
+.whatsapp-message-picker-option{
+    width:100%;
+    padding:9px 10px;
+    border:0;
+    border-radius:7px;
+    background:transparent;
+    color:var(--texto);
+    font:inherit;
+    text-align:left;
+    cursor:pointer;
+}
+
+.whatsapp-message-picker-option:hover,
+.whatsapp-message-picker-option:focus-visible{
+    background:var(--fondo);
+}
+
+.whatsapp-message-picker-option:focus-visible,
+.whatsapp-message-picker-toggle:focus-visible,
+.whatsapp-message-picker-group summary:focus-visible{
+    outline:3px solid var(--amarillo);
+    outline-offset:2px;
 }
 
 .whatsapp-message-preview:focus-visible,
-.whatsapp-message-choice:focus-visible,
 .whatsapp-dialog-close:focus-visible,
 .whatsapp-dialog-cancel:focus-visible{
     outline:3px solid var(--amarillo);
@@ -2867,10 +2998,6 @@ body .sidebar-whatsapp{
 }
 
 @media (max-width:700px){
-    .site-content.product-page{
-        padding-bottom:244px;
-    }
-
     .product-whatsapp-fixed{
         position:fixed;
         z-index:999;
