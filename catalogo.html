@@ -64,13 +64,15 @@
     <section class="card catalog-card">
         <h1>NUESTRO CATÁLOGO</h1>
         <p>Explora nuestros diseños directamente aquí.</p>
-        <iframe
-            class="catalog-embed"
-            src="https://www.canva.com/design/DAHbw_8Ywy8/WKFGvYWOxhVyNOvBHQhRLQ/view?embed"
-            title="Catálogo digital de uniformes YASA SPORTS"
-            loading="eager"
-            allowfullscreen>
-        </iframe>
+        <div class="catalog-loader" id="catalog-loader">
+            <div class="catalog-loader-content">
+                <strong>Catálogo digital YASA SPORTS</strong>
+                <span>Se abrirá al seleccionar el catálogo.</span>
+                <button class="catalog-load-button" id="catalog-load-button" type="button">
+                    Abrir catálogo
+                </button>
+            </div>
+        </div>
     </section>
 </main>
 
@@ -97,6 +99,25 @@ function actualizarHoraLocal() {
 
 actualizarHoraLocal();
 setInterval(actualizarHoraLocal, 1000);
+
+const catalogLoader = document.getElementById("catalog-loader");
+const catalogLoadButton = document.getElementById("catalog-load-button");
+
+if (catalogLoader && catalogLoadButton) {
+    catalogLoadButton.addEventListener("click", function () {
+        catalogLoadButton.disabled = true;
+        catalogLoadButton.textContent = "Cargando...";
+
+        const iframe = document.createElement("iframe");
+        iframe.className = "catalog-embed";
+        iframe.src = "https://www.canva.com/design/DAHbw_8Ywy8/WKFGvYWOxhVyNOvBHQhRLQ/view?embed";
+        iframe.title = "Catálogo digital de uniformes YASA SPORTS";
+        iframe.referrerPolicy = "no-referrer-when-downgrade";
+        iframe.allowFullscreen = true;
+
+        catalogLoader.replaceWith(iframe);
+    });
+}
 </script>
 </div>
 </body>
