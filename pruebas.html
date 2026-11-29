@@ -57,7 +57,7 @@
                        src="prueba-de-templarios.mp4"
                        controls
                        playsinline
-                       preload="metadata">
+                       preload="none">
                     Tu navegador no soporta la reproducción de video.
                 </video>
             </div>
@@ -101,9 +101,13 @@
         </div>
         <div class="proof-image">
             <img src="carare-fc.jpeg"
+                 srcset="carare-fc-480.jpg 480w, carare-fc-720.jpg 720w, carare-fc.jpeg 1280w"
+                 sizes="(max-width: 700px) calc(100vw - 56px), (max-width: 722px) 220px, (max-width: 980px) calc(36vw - 40px), 420px"
                  alt="Uniforme personalizado de prueba entregado al equipo Carare FC"
                  loading="lazy"
-                 decoding="async">
+                 decoding="async"
+                 width="1280"
+                 height="1052">
             <div class="tests-info">
                 <h2>Prueba del equipo Carare FC</h2>
                 <p>Ejemplo real de un uniforme personalizado presentado para el equipo Carare FC.</p>
@@ -115,7 +119,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Prueba de uniformes de los Templarios">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -138,7 +142,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Video de uniformes personalizados para docentes">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -162,7 +166,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Muestra de uniforme doble faz">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -184,7 +188,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Pregunta sobre los uniformes doble faz">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -206,7 +210,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Uniforme de los Halcones con diseño cristiano">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -229,7 +233,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Uniformes beisboleros personalizados para Agromar Vet">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -252,7 +256,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Muestra del grabado y el brillo de una tela">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -274,7 +278,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Muestra de diseños personalizados para uniformes deportivos">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -296,7 +300,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Otro pedido de uniformes para los Templarios">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -318,7 +322,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Camisetas personalizadas para un grupo de moteros">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -340,7 +344,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Camisetas personalizadas para negocios">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -362,7 +366,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Diferentes tipos de cuello para uniformes">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -384,7 +388,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Sublimación de uniformes deportivos personalizados">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -406,7 +410,7 @@
                        class="tests-video"
                        controls
                        playsinline
-                       preload="metadata"
+                       preload="none"
                        aria-label="Ventajas de personalizar uniformes deportivos">
                     Tu navegador no soporta la reproducción de video.
                 </video>
@@ -447,6 +451,23 @@ function actualizarHoraLocal() {
     });
 
     reloj.textContent = `${fecha} · ${hora}`;
+}
+
+if ("IntersectionObserver" in window) {
+    const videoObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+
+            const video = entry.target;
+            video.preload = "metadata";
+            video.load();
+            observer.unobserve(video);
+        });
+    }, { rootMargin: "200px 0px" });
+
+    document.querySelectorAll(".tests-video").forEach(function (video) {
+        videoObserver.observe(video);
+    });
 }
 
 actualizarHoraLocal();
