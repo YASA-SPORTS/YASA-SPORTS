@@ -1,15 +1,17 @@
 (function () {
     const storageKey = "yasa-theme";
     const root = document.documentElement;
-    let savedTheme = "light";
+    let savedTheme = root.dataset.theme === "dark" ? "dark" : "light";
 
-    try {
-        const storedTheme = localStorage.getItem(storageKey);
-        if (storedTheme === "light" || storedTheme === "dark") {
-            savedTheme = storedTheme;
+    if (!root.hasAttribute("data-theme")) {
+        try {
+            const storedTheme = localStorage.getItem(storageKey);
+            if (storedTheme === "light" || storedTheme === "dark") {
+                savedTheme = storedTheme;
+            }
+        } catch (error) {
+            console.warn("No se pudo leer la preferencia del tema.", error);
         }
-    } catch (error) {
-        console.warn("No se pudo leer la preferencia del tema.", error);
     }
 
     function initializeWhatsAppContact() {
