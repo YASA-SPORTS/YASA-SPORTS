@@ -366,6 +366,11 @@
         dialog.querySelector(".whatsapp-dialog-cancel").addEventListener("click", function () {
             dialog.close();
         });
+        dialog.addEventListener("keydown", function (event) {
+            if (event.key !== "Escape") return;
+            event.preventDefault();
+            dialog.close();
+        });
         dialog.addEventListener("click", function (event) {
             if (event.target === dialog) dialog.close();
             else if (!choicePicker.contains(event.target)) closeMessagePicker();

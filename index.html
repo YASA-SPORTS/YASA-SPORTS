@@ -132,24 +132,24 @@
         </div>
 
         <div class="home-comparator-options" role="tablist" aria-label="Comparar líneas de uniformes">
-            <button class="comparator-option active" type="button" role="tab" aria-selected="true" data-line="basicos">
+            <button class="comparator-option active" id="comparator-tab-basicos" type="button" role="tab" aria-selected="true" aria-controls="comparator-result" tabindex="0" data-line="basicos">
                 <span>01</span>
                 <strong>Básicos</strong>
                 <small>Esencial y funcional</small>
             </button>
-            <button class="comparator-option" type="button" role="tab" aria-selected="false" data-line="pro">
+            <button class="comparator-option" id="comparator-tab-pro" type="button" role="tab" aria-selected="false" aria-controls="comparator-result" tabindex="-1" data-line="pro">
                 <span>02</span>
                 <strong>Pro</strong>
                 <small>Máxima presencia</small>
             </button>
-            <button class="comparator-option" type="button" role="tab" aria-selected="false" data-line="doble-faz">
+            <button class="comparator-option" id="comparator-tab-doble-faz" type="button" role="tab" aria-selected="false" aria-controls="comparator-result" tabindex="-1" data-line="doble-faz">
                 <span>03</span>
                 <strong>Doble-faz</strong>
                 <small>Dos estilos en uno</small>
             </button>
         </div>
 
-        <div class="comparator-result" id="comparator-result" role="tabpanel" aria-live="polite">
+        <div class="comparator-result" id="comparator-result" role="tabpanel" aria-labelledby="comparator-tab-basicos" aria-live="polite">
             <div class="comparator-result-main">
                 <span class="comparator-kicker">Recomendado para ti</span>
                 <h3 id="comparator-name">Uniforme Básicos</h3>
@@ -258,45 +258,68 @@ const comparador = {
 };
 
 const comparatorResult = document.getElementById("comparator-result");
+const comparatorTabs = Array.from(document.querySelectorAll(".comparator-option"));
 let comparatorAnimation;
 
-document.querySelectorAll(".comparator-option").forEach(function (option) {
-    option.addEventListener("click", function () {
-        document.querySelectorAll(".comparator-option").forEach(function (item) {
-            item.classList.remove("active");
-            item.setAttribute("aria-selected", "false");
-        });
-
-        option.classList.add("active");
-        option.setAttribute("aria-selected", "true");
-
-        const data = comparador[option.dataset.line];
-        document.getElementById("comparator-name").textContent = data.name;
-        document.getElementById("comparator-description").textContent = data.description;
-        document.getElementById("comparator-ideal").textContent = data.ideal;
-        document.getElementById("comparator-highlight").textContent = data.highlight;
-        document.getElementById("comparator-custom").textContent = data.custom;
-
-        const link = document.getElementById("comparator-link");
-        link.href = data.link;
-        link.textContent = data.label;
-
-        if (
-            comparatorResult &&
-            typeof comparatorResult.animate === "function" &&
-            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ) {
-            if (comparatorAnimation) comparatorAnimation.cancel();
-            comparatorAnimation = comparatorResult.animate([
-                { opacity: .18, transform: "translateY(22px) scale(.88)", filter: "blur(2px)" },
-                { opacity: .82, transform: "translateY(2px) scale(.97)", filter: "blur(0)" },
-                { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0)" }
-            ], {
-                duration: 950,
-                easing: "cubic-bezier(.2,.7,.2,1)"
-            });
-        }
+function activateComparatorOption(option, moveFocus) {
+    comparatorTabs.forEach(function (item) {
+        const isActive = item === option;
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-selected", String(isActive));
+        item.tabIndex = isActive ? 0 : -1;
     });
+
+    comparatorResult.setAttribute("aria-labelledby", option.id);
+
+    const data = comparador[option.dataset.line];
+    document.getElementById("comparator-name").textContent = data.name;
+    document.getElementById("comparator-description").textContent = data.description;
+    document.getElementById("comparator-ideal").textContent = data.ideal;
+    document.getElementById("comparator-highlight").textContent = data.highlight;
+    document.getElementById("comparator-custom").textContent = data.custom;
+
+    const link = document.getElementById("comparator-link");
+    link.href = data.link;
+    link.textContent = data.label;
+
+    if (
+        comparatorResult &&
+        typeof comparatorResult.animate === "function" &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        if (comparatorAnimation) comparatorAnimation.cancel();
+        comparatorAnimation = comparatorResult.animate([
+            { opacity: .18, transform: "translateY(22px) scale(.88)", filter: "blur(2px)" },
+            { opacity: .82, transform: "translateY(2px) scale(.97)", filter: "blur(0)" },
+            { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0)" }
+        ], {
+            duration: 950,
+            easing: "cubic-bezier(.2,.7,.2,1)"
+        });
+    }
+
+    if (moveFocus) option.focus();
+}
+
+comparatorTabs.forEach(function (option) {
+    option.addEventListener("click", function () {
+        activateComparatorOption(option, false);
+    });
+});
+
+document.querySelector(".home-comparator-options").addEventListener("keydown", function (event) {
+    const currentIndex = comparatorTabs.indexOf(document.activeElement);
+    if (currentIndex === -1) return;
+
+    let nextIndex = currentIndex;
+    if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % comparatorTabs.length;
+    else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + comparatorTabs.length) % comparatorTabs.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = comparatorTabs.length - 1;
+    else return;
+
+    event.preventDefault();
+    activateComparatorOption(comparatorTabs[nextIndex], true);
 });
 
 function actualizarHoraLocal() {
