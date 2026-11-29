@@ -601,92 +601,17 @@ img,video{display:block;max-width:100%}
     color:var(--suave);
 }
 
-.catalog-item{margin-bottom:0}
-.catalog-item:last-child{margin-bottom:0}
-
-.catalog-item h2{
-    margin:0 0 18px;
-    font-size:1.15rem;
-    color:var(--negro);
-}
-
-.catalog-tabs{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:10px;
-    margin:24px 0 28px;
-}
-
-.catalog-tab{
-    min-width:120px;
-    padding:11px 22px;
-    border:1px solid var(--borde);
-    border-radius:999px;
-    background:var(--media-bg);
-    color:var(--negro);
-    font:inherit;
-    font-weight:900;
-    cursor:pointer;
-    transition:transform .18s ease;
-}
-
-.catalog-tab:hover,
-.catalog-tab:focus-visible{
-    border-color:var(--negro);
-    transform:scale(1.03);
-}
-
-.catalog-tab:focus-visible{
-    outline:3px solid var(--amarillo);
-    outline-offset:3px;
-}
-
-.catalog-tab.active{
-    border-color:#111;
-    background:var(--amarillo);
-    color:#111;
-    box-shadow:0 8px 18px rgba(255,222,0,.2);
-}
-
-.catalog-track{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:22px;
-    padding:4px 2px 0;
-}
-
-.design-card{
-    flex:0 0 auto;
-    width:min(100%,680px);
-    padding:16px;
+.catalog-embed{
+    display:block;
+    width:100%;
+    height:clamp(600px,78vh,920px);
     border:1px solid var(--borde);
     border-radius:14px;
     background:var(--media-bg);
-    transition:transform .18s ease;
 }
 
-.design-card h3{
-    margin:0 0 10px;
-    color:var(--negro);
-    font-size:.95rem;
-}
-
-.design-preview{
-    display:block;
-    border-radius:8px;
-}
-
-.design-preview img{
-    display:block;
-    width:100%;
-    height:auto;
-    background:#eee;
-}
-
-.design-preview:focus-visible{
-    outline:2px solid var(--amarillo);
+.catalog-embed:focus-visible{
+    outline:3px solid var(--amarillo);
     outline-offset:3px;
 }
 
@@ -736,14 +661,8 @@ img,video{display:block;max-width:100%}
         width:min(calc(100% - 20px),var(--max));
     }
 
-    .catalog-tabs{
-        gap:8px;
-    }
-
-    .catalog-tab{
-        flex:1 1 0;
-        min-width:0;
-        padding:10px 8px;
+    .catalog-embed{
+        height:clamp(480px,72vh,760px);
     }
 
     .site-header{padding-top:18px}
@@ -910,10 +829,6 @@ img,video{display:block;max-width:100%}
 
 :root[data-theme="dark"] .btn-download:hover{
     background:#343d49;
-}
-
-:root[data-theme="dark"] .design-card{
-    background:#11151b;
 }
 
 .neon-promo{
@@ -2285,10 +2200,6 @@ img,video{display:block;max-width:100%}
 }
 
 @media (hover:hover){
-    .design-card:hover{
-        transform:scale(1.015);
-    }
-
     .home-stat:hover,
     .home-service-card:hover{
         transform:scale(1.02);
