@@ -662,6 +662,112 @@ img,video{display:block;max-width:100%}
     opacity:.75;
 }
 
+.faq-section{
+    margin-bottom:24px;
+    padding:clamp(22px,4vw,36px);
+    text-align:center;
+}
+
+.faq-section h1{
+    margin:0 0 8px;
+    color:var(--negro);
+    font-size:clamp(1.45rem,3vw,2rem);
+}
+
+.faq-intro{
+    margin:0 auto 24px;
+    color:var(--suave);
+}
+
+.faq-list{
+    display:grid;
+    gap:10px;
+    margin:0 auto 24px;
+    max-width:860px;
+    text-align:left;
+}
+
+.faq-item{
+    border:1px solid var(--borde);
+    border-radius:14px;
+    background:var(--media-bg);
+}
+
+.faq-item summary{
+    position:relative;
+    padding:18px 52px 18px 20px;
+    color:var(--negro);
+    font-weight:800;
+    cursor:pointer;
+    list-style:none;
+}
+
+.faq-item summary::-webkit-details-marker{
+    display:none;
+}
+
+.faq-item summary::after{
+    position:absolute;
+    top:50%;
+    right:20px;
+    color:var(--texto);
+    content:"+";
+    font-size:1.4rem;
+    line-height:1;
+    transform:translateY(-50%);
+}
+
+.faq-item[open] summary::after{
+    content:"−";
+}
+
+.faq-answer{
+    padding:0 20px 18px;
+    color:var(--suave);
+    font-size:.95rem;
+}
+
+.faq-answer p{
+    margin:0;
+}
+
+.faq-answer ol{
+    display:grid;
+    gap:8px;
+    margin:0;
+    padding-left:22px;
+}
+
+.faq-answer li{
+    padding-left:3px;
+}
+
+.faq-quote-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:48px;
+    padding:12px 22px;
+    border-radius:999px;
+    background:var(--amarillo);
+    color:#111;
+    font-weight:800;
+    text-decoration:none;
+}
+
+.faq-quote-link:hover{
+    filter:brightness(.96);
+}
+
+.faq-details-link{
+    display:block;
+    width:fit-content;
+    margin:14px auto 0;
+    color:var(--texto);
+    font-size:.92rem;
+    text-underline-offset:3px;
+}
+
 .catalog-embed:focus-visible{
     outline:3px solid var(--amarillo);
     outline-offset:3px;
@@ -719,6 +825,14 @@ img,video{display:block;max-width:100%}
 
     .catalog-loader{
         min-height:clamp(480px,72vh,760px);
+    }
+
+    .faq-item summary{
+        padding:16px 46px 16px 16px;
+    }
+
+    .faq-answer{
+        padding:0 16px 16px;
     }
 
     .site-header{padding-top:18px}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resuelve tus dudas sobre pedidos, uniformes doble-faz, sublimación y garantía de YASA SPORTS.">
+    <title>YASA SPORTS - PREGUNTAS FRECUENTES</title>
+    <script>
+        (function () {
+            const root = document.documentElement;
+            root.dataset.theme = "light";
+
+            try {
+                const storedTheme = localStorage.getItem("yasa-theme");
+                if (storedTheme === "light" || storedTheme === "dark") {
+                    root.dataset.theme = storedTheme;
+                }
+            } catch (error) {
+                console.warn("No se pudo leer la preferencia del tema.", error);
+            }
+        })();
+    </script>
+    <script src="tema.js" defer></script>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<aside class="sidebar">
+    <a class="sidebar-brand" href="index.html" aria-label="Ir al inicio de YASA SPORTS">
+        <img src="logo-yasa.jpeg" alt="YASA SPORTS">
+    </a>
+    <nav class="sidebar-nav" aria-label="Menú principal">
+        <a href="index.html">Inicio</a>
+        <a href="basicos.html">Básicos</a>
+        <a href="pro.html">Pro</a>
+        <a href="doble-faz.html">Doble-faz</a>
+        <a href="neon.html">Neón</a>
+        <a href="cotizacion.html">Cotización</a>
+        <a href="novedades.html">Novedades</a>
+        <a href="pruebas.html">Pruebas</a>
+        <a href="sublimacion.html">Sublimación</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a class="active" href="preguntas-frecuentes.html" aria-current="page">Preguntas frecuentes</a>
+        <a class="sidebar-nav-quote" href="https://wa.me/573238382435/?text=Hola%20YASA%20Sports%2C%20quiero%20cotizar%20un%20uniforme." target="_blank" rel="noopener noreferrer" aria-label="Cotizar por WhatsApp">Cotizar</a>
+    </nav>
+    <div class="sidebar-social" aria-label="Redes sociales">
+        <a href="https://www.tiktok.com/@yasa.sports" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="tiktok.jpeg" alt="TikTok"></a>
+        <a href="https://web.facebook.com/amfuniformes?locale=es_LA" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><img src="facebook.jpeg" alt="Facebook"></a>
+        <a href="https://www.instagram.com/sportsyasa/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="instagram.jpeg" alt="Instagram"></a>
+        <a class="sidebar-whatsapp" href="https://wa.me/573238382435" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
+    </div>
+</aside>
+
+<a class="desktop-whatsapp-fixed" href="https://wa.me/573238382435/?text=Hola%20YASA%20Sports%2C%20quiero%20cotizar%20un%20uniforme." target="_blank" rel="noopener noreferrer" aria-label="Cotizar por WhatsApp" title="Cotizar por WhatsApp">
+    COTIZAR
+</a>
+<div class="site-content">
+<div class="page-tools">
+    <div class="local-clock" aria-live="polite">
+        <span id="hora-local">Cargando hora...</span>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">🌙 Modo oscuro</button>
+</div>
+
+<main class="page">
+    <section class="card faq-section" aria-labelledby="faq-title">
+        <h1 id="faq-title">Preguntas frecuentes</h1>
+        <p class="faq-intro">Resuelve tus dudas sobre pedidos, doble-faz, impresión y garantía.</p>
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>¿Cómo hago un pedido?</summary>
+                <div class="faq-answer">
+                    <ol>
+                        <li>Elige la línea y el diseño que te interesan.</li>
+                        <li>Escríbenos por WhatsApp con la cantidad y ciudad de destino. El pedido mínimo es de 6 uniformes.</li>
+                        <li>Aprueba el diseño y envíanos nombres, tallas y especificaciones del equipo.</li>
+                        <li>La producción comienza con un anticipo mínimo del 50%. El plazo aproximado es de 15 días desde que se aprueba el diseño y recibimos toda la información.</li>
+                    </ol>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary>¿El uniforme doble-faz son dos camisetas? ¿Se queda empapado?</summary>
+                <div class="faq-answer">
+                    <p>Son dos uniformes unidos en una sola prenda reversible. Aunque tiene dos capas, está diseñada para ser ligera, de secado rápido y no quedarse empapada.</p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary>¿Qué método de impresión utilizan?</summary>
+                <div class="faq-answer">
+                    <p>Personalizamos los uniformes mediante sublimación: transferimos el diseño a la tela con una termofijadora para lograr una impresión duradera. Trabajamos sobre poliéster.</p>
+                </div>
+            </details>
+            <details class="faq-item">
+                <summary>¿Tienen garantía si un uniforme llega dañado?</summary>
+                <div class="faq-answer">
+                    <p>Sí. Si recibes un uniforme dañado, avísanos para revisar el caso y acordar cómo resolverlo. El proceso puede variar según la situación.</p>
+                </div>
+            </details>
+        </div>
+        <a class="faq-quote-link" href="https://wa.me/573238382435/?text=Hola%20YASA%20Sports%2C%20quiero%20cotizar%20un%20pedido%20de%20uniformes." target="_blank" rel="noopener noreferrer">
+            Cotizar mi pedido por WhatsApp
+        </a>
+        <a class="faq-details-link" href="cotizacion.html">Ver detalles de cotización, pagos y envíos</a>
+    </section>
+</main>
+
+<script>
+function actualizarHoraLocal() {
+    const reloj = document.getElementById("hora-local");
+    if (!reloj) return;
+
+    const ahora = new Date();
+    const hora = ahora.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    });
+    const fecha = ahora.toLocaleDateString([], {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    });
+
+    reloj.textContent = `${fecha} · ${hora}`;
+}
+
+actualizarHoraLocal();
+setInterval(actualizarHoraLocal, 1000);
+</script>
+</div>
+</body>
+</html>
