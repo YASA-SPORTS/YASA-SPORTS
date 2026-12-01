@@ -622,6 +622,17 @@ img,video{display:block;max-width:100%}
         linear-gradient(135deg,#172554,#1e3a8a);
 }
 
+.catalog-external-link{
+    margin:10px 0 0;
+    text-align:center;
+    font-size:.92rem;
+}
+
+.catalog-external-link a{
+    color:var(--texto);
+    text-underline-offset:3px;
+}
+
 .catalog-loader-content{
     display:flex;
     flex-direction:column;

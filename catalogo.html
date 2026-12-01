@@ -65,14 +65,21 @@
     <section class="card catalog-card">
         <h1>NUESTRO CATÁLOGO</h1>
         <p>Explora nuestros diseños directamente aquí.</p>
-        <div class="catalog-loader" id="catalog-loader">
-            <div class="catalog-loader-content">
-                <strong>Catálogo digital YASA SPORTS</strong>
-                <span>Se abrirá al seleccionar el catálogo.</span>
-                <button class="catalog-load-button" id="catalog-load-button" type="button">
-                    Abrir catálogo
-                </button>
+        <div class="catalog-viewer">
+            <div class="catalog-loader" id="catalog-loader">
+                <div class="catalog-loader-content">
+                    <strong>Catálogo digital YASA SPORTS</strong>
+                    <span>El catálogo se carga desde Canva y puede tardar unos segundos.</span>
+                    <button class="catalog-load-button" id="catalog-load-button" type="button">
+                        Abrir catálogo
+                    </button>
+                </div>
             </div>
+            <p class="catalog-external-link">
+                <a href="https://www.canva.com/design/DAHbw_8Ywy8/WKFGvYWOxhVyNOvBHQhRLQ/view" target="_blank" rel="noopener noreferrer">
+                    ¿Tarda en cargar? Abrir el catálogo en otra pestaña
+                </a>
+            </p>
         </div>
     </section>
 
@@ -106,7 +113,33 @@ const catalogLoader = document.getElementById("catalog-loader");
 const catalogLoadButton = document.getElementById("catalog-load-button");
 
 if (catalogLoader && catalogLoadButton) {
+    let canvaConnectionPrepared = false;
+    const canvaOrigins = [
+        "https://www.canva.com",
+        "https://static.canva.com",
+        "https://chunk-composing.canva.com",
+        "https://media-public.canva.com"
+    ];
+
+    function prepareCanvaConnection() {
+        if (canvaConnectionPrepared) return;
+        canvaConnectionPrepared = true;
+
+        canvaOrigins.forEach(function (origin) {
+            const preconnect = document.createElement("link");
+            preconnect.rel = "preconnect";
+            preconnect.href = origin;
+            preconnect.crossOrigin = "anonymous";
+            document.head.appendChild(preconnect);
+        });
+    }
+
+    catalogLoadButton.addEventListener("pointerenter", prepareCanvaConnection, { once: true });
+    catalogLoadButton.addEventListener("focus", prepareCanvaConnection, { once: true });
+    catalogLoadButton.addEventListener("pointerdown", prepareCanvaConnection, { once: true });
+
     catalogLoadButton.addEventListener("click", function () {
+        prepareCanvaConnection();
         catalogLoadButton.disabled = true;
         catalogLoadButton.textContent = "Cargando...";
 
