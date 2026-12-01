@@ -19,6 +19,7 @@
         if (!contactTriggers.length) return;
 
         const confirmationKey = "yasa-whatsapp-confirmed-v2";
+        const mustChooseCatalogDesign = document.body.classList.contains("catalog-page");
         const calculatorLink = document.getElementById("quote-whatsapp");
         const presets = {
             general: "Hola YASA Sports, quisiera cotizar uniformes personalizados para mi equipo.",
@@ -28,9 +29,6 @@
             neon: "Hola YASA Sports, quisiera cotizar uniformes con estilo Neón.",
             sublimation: "Hola YASA Sports, quisiera información sobre la sublimación de uniformes.",
             catalog: "Hola YASA Sports, quisiera consultar los diseños disponibles en el catálogo.",
-            catalogMale: "Hola YASA Sports, quisiera consultar los diseños del catálogo Masculino.",
-            catalogDama: "Hola YASA Sports, quisiera consultar los diseños del catálogo Dama.",
-            catalogInfantil: "Hola YASA Sports, quisiera consultar los diseños del catálogo Infantil.",
             quality: "Hola YASA Sports, quisiera conocer más sobre la calidad y las pruebas de sus uniformes.",
             order: "Hola YASA Sports, quisiera consultar el estado de mi pedido.",
             news: "Hola YASA Sports, quisiera conocer las novedades y nuevos diseños disponibles.",
@@ -110,14 +108,7 @@
             if (section.matches(".home-stats, .home-services")) return presets.general;
 
             const catalogItem = section.closest(".catalog-item");
-            if (catalogItem) {
-                const heading = catalogItem.querySelector("h2");
-                const category = heading ? heading.textContent.toLowerCase() : "";
-                if (category.indexOf("dama") !== -1) return presets.catalogDama;
-                if (category.indexOf("infantil") !== -1) return presets.catalogInfantil;
-                if (category.indexOf("masculino") !== -1) return presets.catalogMale;
-                return presets.catalog;
-            }
+            if (catalogItem) return presets.catalog;
 
             if (section.matches(".home-stat")) {
                 const heading = section.querySelector("strong");
@@ -182,11 +173,14 @@
             {
                 label: "Catálogo",
                 options: [
-                    { value: "catalog", label: "Todos los diseños disponibles" },
-                    { value: "catalogMale", label: "Masculino — diseños y modelos" },
-                    { value: "catalogDama", label: "Dama — diseños para dama" },
-                    { value: "catalogInfantil", label: "Infantil — diseños para niños" }
-                ]
+                    { value: "catalog", label: "Consultar todos los diseños" }
+                ].concat(Array.from({ length: 71 }, function (_, index) {
+                    const designCode = String(index + 1).padStart(3, "0");
+                    return {
+                        value: "catalogDesign-" + designCode,
+                        label: "Diseño " + designCode
+                    };
+                }))
             },
             {
                 label: "Información y pedidos",
@@ -237,6 +231,9 @@
         const choiceMenu = dialog.querySelector("#whatsapp-message-picker-menu");
         const sendLink = dialog.querySelector("#whatsapp-message-send");
         const rememberChoice = dialog.querySelector("#whatsapp-remember-choice");
+        if (mustChooseCatalogDesign) {
+            rememberChoice.closest(".whatsapp-dialog-remember").hidden = true;
+        }
         let selectedValue = "context";
 
         function createMessageOption(option) {
@@ -319,6 +316,14 @@
                 };
             }
 
+            if (selectedValue.indexOf("catalogDesign-") === 0) {
+                const designCode = selectedValue.slice("catalogDesign-".length);
+                return {
+                    action: "whatsapp",
+                    message: "Hola YASA Sports, me interesa el diseño " + designCode + " del catálogo. Quisiera cotizarlo."
+                };
+            }
+
             return { action: "whatsapp", message: presets[selectedValue] };
         }
 
@@ -380,7 +385,7 @@
 
         contactTriggers.forEach(function (contactTrigger) {
             contactTrigger.addEventListener("click", function (event) {
-                if (confirmationWasSaved()) {
+                if (confirmationWasSaved() && !mustChooseCatalogDesign) {
                     contactTrigger.href = "https://wa.me/573238382435/?text=" + encodeURIComponent(suggestedMessage());
                     return;
                 }
