@@ -403,6 +403,28 @@
         });
     }
 
+    function initializeQuoteAttention() {
+        const callouts = document.querySelectorAll(".subtle-quote-cta");
+        const quoteButtons = document.querySelectorAll(".desktop-whatsapp-fixed, .sidebar-nav-quote");
+        if (!callouts.length || !quoteButtons.length || !("IntersectionObserver" in window)) return;
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                quoteButtons.forEach(function (button) {
+                    if (entry.isIntersecting) {
+                        button.classList.add("quote-attention");
+                    } else {
+                        button.classList.remove("quote-attention");
+                    }
+                });
+            });
+        }, { threshold: 0.35 });
+
+        callouts.forEach(function (callout) {
+            observer.observe(callout);
+        });
+    }
+
     root.dataset.theme = savedTheme;
 
     document.addEventListener("DOMContentLoaded", function () {
@@ -431,5 +453,6 @@
         }
 
         initializeWhatsAppContact();
+        initializeQuoteAttention();
     });
 })();
