@@ -35,6 +35,16 @@
             process: "Hola YASA Sports, quisiera conocer los pasos y tiempos para producir un pedido de uniformes."
         };
 
+        function includeWebsiteSource(message) {
+            const websiteSource = "Hola, YASA SPORTS. Llego desde su página web.";
+            const cleanedMessage = message.trim();
+            const sourcePrefix = websiteSource + "\n\n";
+            if (cleanedMessage.indexOf(sourcePrefix) === 0) return cleanedMessage;
+
+            const request = cleanedMessage.replace(/^Hola YASA Sports(?:,|\.)\s*/i, "");
+            return websiteSource + "\n\n" + request;
+        }
+
         function readMessage(link) {
             if (!link || !link.href) return "";
             return new URL(link.href, document.baseURI).searchParams.get("text") || "";
@@ -304,12 +314,12 @@
 
         function selectedChoice() {
             if (selectedValue === "context") {
-                return { action: "whatsapp", message: suggestedMessage() };
+                return { action: "whatsapp", message: includeWebsiteSource(suggestedMessage()) };
             }
 
             if (selectedValue === "calculator") {
                 const calculatorMessage = readMessage(calculatorLink);
-                if (calculatorMessage) return { action: "whatsapp", message: calculatorMessage };
+                if (calculatorMessage) return { action: "whatsapp", message: includeWebsiteSource(calculatorMessage) };
                 return {
                     action: "calculator",
                     message: "Abre la calculadora para elegir la línea, cantidad y destino; allí verás el valor y el mensaje completo antes de enviarlo."
@@ -320,11 +330,11 @@
                 const designCode = selectedValue.slice("catalogDesign-".length);
                 return {
                     action: "whatsapp",
-                    message: "Hola YASA Sports, me interesa el diseño " + designCode + " del catálogo. Quisiera cotizarlo."
+                    message: includeWebsiteSource("Hola YASA Sports, me interesa el diseño " + designCode + " del catálogo. Quisiera cotizarlo.")
                 };
             }
 
-            return { action: "whatsapp", message: presets[selectedValue] };
+            return { action: "whatsapp", message: includeWebsiteSource(presets[selectedValue]) };
         }
 
         function updateMessagePreview() {
@@ -386,7 +396,7 @@
         contactTriggers.forEach(function (contactTrigger) {
             contactTrigger.addEventListener("click", function (event) {
                 if (confirmationWasSaved() && !mustChooseCatalogDesign) {
-                    contactTrigger.href = "https://wa.me/573238382435/?text=" + encodeURIComponent(suggestedMessage());
+                    contactTrigger.href = "https://wa.me/573238382435/?text=" + encodeURIComponent(includeWebsiteSource(suggestedMessage()));
                     return;
                 }
 
